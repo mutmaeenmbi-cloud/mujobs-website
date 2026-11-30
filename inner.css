@@ -189,3 +189,4 @@ h1 em,.h2t em,.ph2 h1 em{background:linear-gradient(90deg,var(--accent),#4E9C82 
 [data-words] em,[data-words] em .wd{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--accent);animation-name:none}
 [data-words] em .wd{animation:wd .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--w)*60ms + 120ms)}
 @media (max-width:960px){.hx{overflow-x:clip}}
+.ph2{overflow-x:clip}
