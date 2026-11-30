@@ -12,6 +12,7 @@ BASE='https://www.mujobs.de'; LANG='en'; built=[]
 def t(pair):return pair[0 if LANG=='en' else 1]
 def e(x):return esc(str(x),quote=True)
 def tx(en,de):return e(t(P(en,de)))
+def th(en,de):return t(P(en,de))
 def url(file='index.html',lang=None):
     language=lang or LANG
     filename,separator,fragment=file.partition('#')
@@ -72,7 +73,7 @@ def comparison():
     body+='</div><p class="comparison-note">'+tx('Figures from two separate projects with different roles and requirements. Results illustrate these searches; timing varies by assignment.','Zahlen aus zwei eigenständigen Projekten mit unterschiedlichen Positionen und Anforderungen. Die Ergebnisse beziehen sich auf diese Suchen; die Dauer variiert je Auftrag.')+'</p></section>'
     return body
 
-def home():
+def home_classic():
     title=t(P('Recruitment & Active Sourcing in Germany and Switzerland | MuJobs','Personalberatung & Active Sourcing in Deutschland und der Schweiz | MuJobs'))
     intro=t(P('Specialist recruitment and active sourcing for real estate, technology, marketing and sales. We assess experience, present qualified candidates and support your hiring decisions.','Spezialisierte Personalberatung und Active Sourcing für Immobilien, IT, Marketing und Vertrieb. Wir prüfen relevante Erfahrung, stellen qualifizierte Kandidaten vor und begleiten Ihre Personalentscheidung.'))
     body=f'<section class="wrap home-hero"><div><span class="eyebrow">{tx("INDEPENDENT SEARCH · GERMANY & SWITZERLAND","UNABHÄNGIGE PERSONALSUCHE · DEUTSCHLAND & SCHWEIZ")}</span><h1>{tx("Specialist recruitment for", "Spezialisierte Personalberatung für")}<br><em>{tx("your next hire.","Ihre nächste Besetzung.")}</em></h1><p class="lead">{e(intro)}</p><div class="actions"><a class="button" href="mailto:mujtaba@mujobs.de">{tx("Discuss your next hire","Ihre nächste Besetzung besprechen")}</a>{a("work.html",t(P("Explore our work","Unsere Projekte entdecken")),"text-link")}</div></div><figure class="hero-image"><img src="/preview-assets/team.jpg" width="1279" height="1919" alt="{tx("People working together around a shared project","Menschen, die gemeinsam an einem Projekt arbeiten")}" fetchpriority="high"><div class="image-inset"><img src="/preview-assets/architecture.jpg" width="1400" height="933" alt="{tx("Commercial buildings representing the real estate sector","Gewerbeimmobilien als Motiv für die Immobilienbranche")}"></div><figcaption>{tx("RECRUITMENT WITH INDUSTRY EXPERTISE.","PERSONALBERATUNG MIT BRANCHENVERSTÄNDNIS.")}</figcaption><div class="fl a"><i>30</i><div>{tx("relevant profiles","passende Profile")}<small>{tx("sourced for one search","gezielt recherchiert")}</small></div></div><div class="fl b"><i>20</i><div>{tx("positive responses","positive Rückmeldungen")}<small>{tx("from personal outreach","persönliche Ansprache")}</small></div></div></figure></section>'
@@ -95,6 +96,77 @@ def home():
     body+=f'<section id="work" class="tinted"><div class="wrap section"><div class="section-heading"><span class="eyebrow">{tx("SELECTED WORK","AUSGEWÄHLTE PROJEKTE")}</span><h2>{tx("Selected work. Successful hires.","Ausgewählte Projekte. Erfolgreiche Besetzungen.")}</h2><p>{tx("Explore selected recruitment projects: the hiring requirements, our approach and the results achieved.","Erfahren Sie mehr über die Ausgangslage, unseren Suchansatz und das Ergebnis ausgewählter Projekte für Fach- und Führungspositionen.")}</p></div>'+work_cards(['leiter-vermarktung','project-developer','creative-director'])+f'<div class="section-footer"><p>{tx("Each assignment has specific requirements and circumstances.","Jedes Projekt hat eigene Anforderungen und Rahmenbedingungen.")}</p>{a("work.html",t(P("Browse all work","Alle Projekte ansehen")),"button outline")}</div></div></section>'
     body+=f'<section class="wrap section"><div class="section-heading"><span class="eyebrow">{tx("INSIGHTS","EINBLICKE")}</span><h2>{tx("Practical ideas for hard-to-fill roles.","Impulse für anspruchsvolle Besetzungen.")}</h2></div><div class="insight-list">'+''.join(insight_card(x,i) for i,x in enumerate(articles[:2]))+'</div><div class="section-footer">'+a('insights.html',t(P('Explore all insights','Alle Einblicke ansehen')),'button outline')+'</div></section>'+cta()
     page('index.html',title,intro,body)
+ICONS={'real-estate':'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M8 11h2M14 11h2"/>','technology':'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>','creative-marketing':'<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/>','sales':'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>','finance':'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>','executive-support':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 5a3 3 0 0 1 0 6M19 14c2 .7 3 2.5 3 5"/>','pharma-healthcare':'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>'}
+IMG={'real-estate':'architecture','technology':'workplace','creative-marketing':'team','sales':'team','finance':'workplace','executive-support':'team','pharma-healthcare':'workplace'}
+ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
+def home():
+    de=LANG=='de'
+    title=t(P('Recruitment & Active Sourcing in Germany and Switzerland | MuJobs','Personalberatung & Active Sourcing in Deutschland und der Schweiz | MuJobs'))
+    desc=t(P('Specialist recruitment and active sourcing for real estate, technology, marketing and sales. We assess experience, present qualified candidates and support your hiring decisions.','Spezialisierte Personalberatung und Active Sourcing für Immobilien, IT, Marketing und Vertrieb. Wir prüfen relevante Erfahrung, stellen qualifizierte Kandidaten vor und begleiten Ihre Personalentscheidung.'))
+    num=lambda x:x.replace('.',',') if de else x
+    b='<link rel="stylesheet" href="/home2.css"><div class="pbar" aria-hidden="true"></div><div class="h2">'
+    # hero
+    b+='<section class="wrap hx"><div><span class="kick">'+tx('Independent search · Germany & Switzerland','Unabhängige Personalsuche · Deutschland & Schweiz')+'</span><h1>'+th('Hire the people who <em>aren’t looking.</em>','Finden Sie die Menschen, die <em>nicht suchen.</em>')+'</h1><p class="sub">'+tx('Specialist recruitment and direct search for real estate, tech, marketing and sales.','Spezialisierte Personalberatung und Direktsuche für Immobilien, Tech, Marketing und Vertrieb.')+'</p><div class="acts"><a class="button" href="#kontakt">'+tx('Discuss your next hire','Ihre nächste Besetzung besprechen')+'</a>'+a('work.html',t(P('See our work','Projekte ansehen')),'text-link')+'</div></div>'
+    b+='<div class="vis"><div class="arch"><img src="/preview-assets/team.jpg" width="1279" height="1919" alt="'+tx('People working together around a shared project','Menschen, die gemeinsam an einem Projekt arbeiten')+'" fetchpriority="high"></div><div class="ring"><img src="/preview-assets/architecture.jpg" width="1400" height="933" alt="'+tx('Commercial buildings representing the real estate sector','Gewerbeimmobilien als Motiv für die Immobilienbranche')+'"></div>'
+    b+='<div class="live" aria-label="'+tx('Example search','Beispielsuche')+'"><small>'+tx('One search, start to hire','Eine Suche, vom Start zur Besetzung')+'</small><div class="row"><b>30</b><span>'+tx('profiles sourced','Profile recherchiert')+'</span></div><div class="row"><b>20</b><span>'+tx('positive replies','positive Rückmeldungen')+'</span></div><div class="row"><b>5</b><span>'+tx('first calls','Erstgespräche')+'</span></div><div class="row"><b>1</b><span>'+tx('hire · 1.5 weeks','Besetzung · 1,5 Wochen')+'</span></div></div>'
+    b+='<div class="chipf"><i></i>'+tx('Germany & Switzerland','Deutschland & Schweiz')+'</div></div></section>'
+    # ticker of real roles
+    roles=[]
+    for m in MARKETS:
+        for r in t(m['roles']): roles.append(r.split(' / ')[0])
+    spans=''.join('<span>'+e(r)+'</span>' for r in roles)
+    b+='<div class="tick" aria-label="'+tx('Roles we recruit for','Positionen, die wir besetzen')+'"><div aria-hidden="true">'+spans+spans+'</div></div>'
+    # picker
+    b+='<section class="pick sec2" id="markets"><div class="wrap"><span class="kick">'+tx('Industries & specialisms','Branchen & Fachbereiche')+'</span><h2 class="h2t">'+th('What are you <em>hiring for?</em>','Was möchten Sie <em>besetzen?</em>')+'</h2><div class="tabs" role="tablist" aria-label="'+tx('Choose an industry','Branche wählen')+'">'
+    for i,m in enumerate(MARKETS):
+        b+=f'<button type="button" role="tab" id="tab-{i}" aria-controls="pnl-{i}" aria-selected="{"true" if i==0 else "false"}" tabindex="{0 if i==0 else -1}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[m["slug"]]}</svg>{e(t(m["name"]))}</button>'
+    b+='</div>'
+    for i,m in enumerate(MARKETS):
+        rl=''.join('<span>'+e(r.split(' / ')[0])+'</span>' for r in t(m['roles'])[:6])
+        case=next((c for c in cases if c['file']=='case-study-'+m['tags'][0]+'.html'),None) if m['tags'] else None
+        if case:
+            d=case['locales'][LANG];val,lab=d['metrics'][0]
+            side=f'<a class="pcase" href="{url(case["file"])}"><div><small>{tx("Recent search","Aktuelles Projekt")}</small><b>{e(val)}</b><span>{e(lab)}</span></div><em>{e(d["title"])} →</em></a>'
+        else:
+            side='<div class="pnone">'+tx('Tell us about the role. We will tell you honestly whether we can reach the right people.','Beschreiben Sie uns die Position. Wir sagen Ihnen ehrlich, ob wir die richtigen Menschen erreichen.')+'</div>'
+        b+=f'<div class="panel{" on" if i==0 else ""}" role="tabpanel" id="pnl-{i}" aria-labelledby="tab-{i}"><div><h3>{e(t(m["name"]))}</h3><p class="k">{e(t(m["kicker"]))}</p><div class="roles">{rl}</div><div class="go"><a class="button" href="{url(m["slug"]+".html")}">{tx("Explore this field","Fachbereich ansehen")}</a><a class="button outline" href="#kontakt">{tx("Start a search","Suche starten")}</a></div></div>{side}</div>'
+    b+='</div></section>'
+    # funnel
+    fd={'inbound':{'stages':[[1071,t(P('applications received','eingegangene Bewerbungen'))],[90,t(P('first conversations','Erstgespräche'))],[13,t(P('technical interviews','technische Interviews'))],[5,t(P('passed assessment','fachlich geeignet'))],[1,t(P('successful hire','erfolgreiche Besetzung'))]],'time':t(P('Months of recruitment work','Monatelanger Recruiting-Aufwand'))},
+        'direct':{'stages':[[30,t(P('relevant profiles sourced','passende Profile recherchiert'))],[20,t(P('positive responses','positive Rückmeldungen'))],[5,t(P('first calls','Erstgespräche'))],[1,t(P('successful hire','erfolgreiche Besetzung'))]],'time':t(P('1.5 weeks to hire','1,5 Wochen bis zur Besetzung'))}}
+    b+=f'<section class="fx sec2" id="search-comparison" data-funnel="{e(json.dumps(fd,ensure_ascii=False))}"><div class="wrap"><span class="kick">{tx("Inbound vs. active sourcing","Inbound vs. Active Sourcing")}</span><h2 class="h2t">{th("1,071 applications. Or <em>30 conversations.</em>","1.071 Bewerbungen. Oder <em>30 Gespräche.</em>")}</h2>'
+    b+=f'<div class="seg" role="group" aria-label="{tx("Compare approaches","Vorgehen vergleichen")}"><button type="button" data-m="inbound" aria-pressed="true">{tx("Inbound applications","Eingehende Bewerbungen")}</button><button type="button" data-m="direct" aria-pressed="false">{tx("MuJobs direct search","MuJobs-Direktsuche")}</button></div>'
+    b+='<div class="fgrid"><div class="dots2" aria-hidden="true"></div><div><ul class="stages"></ul><p class="ftime" aria-live="polite"></p></div></div>'
+    b+='<p class="fnote">'+tx('Figures from two separate projects with different roles and requirements. Results illustrate these searches; timing varies by assignment.','Zahlen aus zwei eigenständigen Projekten mit unterschiedlichen Positionen und Anforderungen. Die Ergebnisse beziehen sich auf diese Suchen; die Dauer variiert je Auftrag.')+'</p></div></section>'
+    # method
+    st=[(P('Understand','Verstehen'),P('Define the role together.','Position gemeinsam definieren.'),P('Search brief','Suchprofil')),(P('Identify & engage','Identifizieren & ansprechen'),P('Map the market. Reach out personally.','Markt recherchieren. Persönlich ansprechen.'),P('Candidate pipeline','Kandidatenpipeline')),(P('Qualify','Qualifizieren'),P('Check experience, motivation, availability.','Erfahrung, Motivation, Verfügbarkeit prüfen.'),P('Shortlist','Vorauswahl')),(P('Decide','Entscheiden'),P('Coordinate interviews and feedback.','Interviews und Feedback koordinieren.'),P('Hiring decision','Besetzung'))]
+    b+='<section class="mx sec2" id="method"><div class="wrap"><span class="kick">'+tx('The MuJobs method','Die MuJobs-Methode')+'</span><h2 class="h2t">'+th('Four steps. <em>You decide.</em>','Vier Schritte. <em>Sie entscheiden.</em>')+'</h2><ol>'
+    for i,(h,c,g) in enumerate(st):
+        b+=f'<li style="--i:{i}"><div class="n">{i+1}</div><h3>{e(t(h))}</h3><p>{e(t(c))}</p><span class="get">→ {e(t(g))}</span></li>'
+    b+='</ol></div></section>'
+    # work carousel
+    b+='<section class="wx sec2" id="work"><div class="wrap wxh"><div><span class="kick">'+tx('Selected work','Ausgewählte Projekte')+'</span><h2 class="h2t">'+th('Searches that <em>ended in hires.</em>','Suchen, die <em>zur Besetzung führten.</em>')+'</h2></div><div class="arrows"><button type="button" data-d="prev" aria-label="'+tx('Previous','Zurück')+'"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="next" aria-label="'+tx('Next','Weiter')+'"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail" tabindex="0" aria-label="'+tx('Case studies','Projekte')+'">'
+    for i,c in enumerate(cases):
+        d=c['locales'][LANG];cat=sector_for(c);val,lab=d['metrics'][0]
+        b+=f'<a class="cc d{i%3}" href="{url(c["file"])}"><img src="/preview-assets/{IMG[cat]}.jpg" alt="" loading="lazy" width="1400" height="933"><span class="tag">{e(t(sector(cat)["name"]))}</span><span class="arr">{ARW}</span><b>{e(val)}</b><div class="ml">{e(lab)}</div><h3>{e(d["title"])}</h3></a>'
+    b+='</div><div class="wrap" style="margin-top:12px">'+a('work.html',t(P('Browse all work','Alle Projekte ansehen')),'button outline')+'</div></section>'
+    # bento
+    b+='<section class="bx sec2"><div class="wrap"><span class="kick">'+tx('Specialisms','Fachbereiche')+'</span><h2 class="h2t">'+th('Seven fields. <em>One standard.</em>','Sieben Fachbereiche. <em>Ein Anspruch.</em>')+'</h2><div class="bento">'
+    for m in MARKETS:
+        b+=f'<a href="{url(m["slug"]+".html")}"><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true">{ICONS[m["slug"]]}</svg><div><b>{e(t(m["name"]))}</b><small>{e(t(m["kicker"]))}</small></div></a>'
+    b+='</div></div></section>'
+    # insights
+    ent=journal_entries()[:3]
+    b+='<section class="sec2"><div class="wrap"><div class="wxh"><div><span class="kick">'+tx('Insights','Einblicke')+'</span><h2 class="h2t">'+th('Short reads for <em>hard-to-fill roles.</em>','Kurz gelesen für <em>schwierige Besetzungen.</em>')+'</h2></div>'+a('insights.html',t(P('All insights','Alle Einblicke')),'button outline')+'</div><div class="ix">'
+    for en in ent:
+        b+=f'<a class="ic" href="{url("insight-"+en["slug"]+".html")}"><div><small>{e(en["category"])}</small><h3>{e(en["data"]["title"])}</h3></div><span>{en["minutes"]} {tx("min read","Min. Lesezeit")} →</span></a>'
+    b+='</div></div></section>'
+    # final cta
+    subj=t(P('Search request','Suchanfrage'));body=t(P('Hello MuJobs, I would like to discuss a hire.','Guten Tag, ich möchte eine Besetzung besprechen.'))
+    b+=f'<section class="wrap fin" id="kontakt"><div class="finbox"><span class="kick" style="color:var(--mint2)">{tx("Let’s talk","Sprechen wir")}</span><h2 class="h2t">{th("Which role is <em>hardest to fill?</em>","Welche Position ist <em>am schwersten zu besetzen?</em>")}</h2><form class="rf" id="rolefill" data-subject="{e(subj)}" data-body="{e(body)}"><label class="sr-only" for="rf-in" style="position:absolute;left:-999px">{tx("Role","Position")}</label><input id="rf-in" placeholder="{tx("e.g. Head of Sales, Switzerland","z. B. Vertriebsleiter, Schweiz")}"><button class="button" type="submit">{tx("Send request","Anfrage senden")}</button></form><a class="mail" href="mailto:mujtaba@mujobs.de">mujtaba@mujobs.de</a></div></section></div>'
+    b+='<a class="sticky" href="#kontakt">'+tx('Discuss a hire','Besetzung besprechen')+' <span aria-hidden="true">→</span></a><script src="/home2.js" defer></script>'
+    page('index.html',title,desc,b)
+
 def works():
     body=hero(t(P('OUR WORK','UNSERE PROJEKTE')),t(P('Recruitment projects and completed placements.','Recruiting-Projekte und erfolgreiche Besetzungen.')),t(P('Recruitment projects across real estate, technology, marketing, sales and pharmaceuticals. Review the requirements, our approach and the outcome of each assignment.','Erfolgreiche Besetzungen in Immobilien, IT, Marketing, Vertrieb und Pharma. Entdecken Sie Anforderungsprofil, Markt, Direktansprache und Ergebnis jedes Suchprojekts.')))
     body+='<section class="wrap section compact"><div class="filters" hidden aria-label="'+tx('Filter work by sector','Projekte nach Branche filtern')+'"><button type="button" data-filter="all" aria-pressed="true">'+tx('All work','Alle Projekte')+'</button>'
