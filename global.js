@@ -78,12 +78,12 @@
     var dec = (raw.split(/[.,]/)[1] || '').length, suf = el.getAttribute('data-suffix') || '', done = false;
     new IntersectionObserver(function (es, o) {
       if (!es[0].isIntersecting || done) return; done = true; o.disconnect();
-      if (reduce) { el.textContent = raw + suf; return; }
+      if (reduce) { el.textContent = (de ? raw : raw.replace(',', '.')) + suf; return; }
       var t0 = null;
       requestAnimationFrame(function step(t) {
         if (!t0) t0 = t;
         var p = Math.min((t - t0) / 1200, 1), v = val * (1 - Math.pow(1 - p, 3));
-        el.textContent = v.toFixed(dec).replace('.', ',') + suf;
+        el.textContent = (de ? v.toFixed(dec).replace('.', ',') : v.toFixed(dec)) + suf;
         if (p < 1) requestAnimationFrame(step);
       });
     }, { threshold: .6 }).observe(el);

@@ -99,6 +99,50 @@ def home_classic():
 ICONS={'real-estate':'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M8 11h2M14 11h2"/>','technology':'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>','creative-marketing':'<path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/>','sales':'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>','finance':'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>','executive-support':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M17 5a3 3 0 0 1 0 6M19 14c2 .7 3 2.5 3 5"/>','pharma-healthcare':'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>'}
 IMG={k:'art-'+k+'.svg' for k in ['real-estate','technology','creative-marketing','sales','finance','executive-support','pharma-healthcare']}
 ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
+def sold_problem():
+    cards=[(P('Nobody sees your vacancy.','Niemand sieht Ihre Vakanz.'),P('The ad is one of thousands on the portal. The people you want are not looking, so they never apply. Reach costs money, but it does not create hires.','Die Anzeige ist eine von Tausenden auf dem Portal. Die Menschen, die Sie suchen, schauen dort nicht, also bewerben sie sich nie. Reichweite kostet Geld, erzeugt aber keine Besetzung.'),'eye'),
+           (P('The right people never reply.','Die Richtigen antworten nicht.'),P('A generic message gets ignored. We reach out personally, with a reason why this role fits this person.','Eine Standardnachricht wird ignoriert. Wir sprechen persönlich an, mit einem Grund, warum diese Position zu dieser Person passt.'),'chat'),
+           (P('Nobody can say why it is stuck.','Niemand kann sagen, warum es stockt.'),P('The role stays open and the reasons stay vague. We show who was approached, who replied and what holds the search up.','Die Position bleibt offen, die Gründe bleiben vage. Wir zeigen, wer angesprochen wurde, wer geantwortet hat und was die Suche aufhält.'),'q')]
+    icons={'eye':'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/>','chat':'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M9 11h6M9 14h4"/>','q':'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17v.01"/>'}
+    cs=''.join(f'<article class="psc" data-i="{i}"><div class="psi"><span class="n">0{i+1}</span><svg viewBox="0 0 24 24" aria-hidden="true">{icons[k]}</svg><i></i></div><div><h3>{e(t(h))}</h3><p>{e(t(p))}</p></div></article>' for i,(h,p,k) in enumerate(cards))
+    return f'<section class="ps" id="problem" data-ps><div class="psin"><div class="psl"><h2>{th("It is not the role that is the problem. <em>The search</em> is.","Nicht die Position ist das Problem. <em>Die Suche</em> ist es.")}</h2><a class="button" href="#method">{tx("Find the new way","Den neuen Weg finden")} <span aria-hidden="true">›</span></a></div><div class="psr">{cs}</div></div></section>'
+
+def sold_vs():
+    L=[P('Post an ad and wait','Anzeige schalten und warten'),P('1,071 applications for one hire','1.071 Bewerbungen für eine Besetzung'),P('Months of recruitment work','Monate an Recruiting-Aufwand'),P('Little insight into why it is slow','Wenig Einblick, warum es dauert')]
+    R=[P('Direct search for the people you need','Direkte Suche nach den Menschen, die Sie brauchen'),P('30 profiles sourced, 20 positive replies','30 Profile recherchiert, 20 positive Rückmeldungen'),P('1.5 weeks to the hire','1,5 Wochen bis zur Besetzung'),P('You see who we approached and why','Sie sehen, wen wir angesprochen haben und warum')]
+    li=''.join(f'<li style="--i:{i}"><span>{e(t(x))}</span><i></i></li>' for i,x in enumerate(L))
+    ri=''.join(f'<li style="--i:{i}"><b></b><span>{e(t(x))}</span></li>' for i,x in enumerate(R))
+    return f'<section class="vs sec2"><div class="wrap"><h2 class="h2t c">{th("Two ways, <em>the same vacancy.</em>","Zwei Wege, <em>dieselbe Vakanz.</em>")}</h2><div class="vsg rv"><div class="vsl"><h3>{tx("Classic hiring","Klassisches Recruiting")}</h3><ul>{li}</ul></div><div class="vsm"><span>vs</span></div><div class="vsr"><div class="vsc"><div class="logo">mujobs.</div><ul>{ri}</ul></div><a class="button" href="#kontakt">{tx("The same for your vacancy","Dasselbe für Ihre Vakanz")} <span aria-hidden="true">›</span></a></div></div><p class="fnote" style="text-align:center">{tx("Figures from two separate projects with different roles. Timing varies by assignment.","Zahlen aus zwei eigenständigen Projekten mit unterschiedlichen Positionen. Zeiten variieren je nach Auftrag.")}</p></div></section>'
+
+def sold_pipeline():
+    stages=[(P('Brief','Briefing'),'<div class="m1"><u></u><u></u><u></u><s></s><s></s></div>'),
+            (P('Market map','Marktkarte'),'<div class="m2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'),
+            (P('Personal outreach','Persönliche Ansprache'),'<div class="m3"><span>'+t(P('Hello Anna, your work on the Zurich project caught my eye.','Guten Tag Anna, Ihre Arbeit am Zürcher Projekt ist mir aufgefallen.'))+'</span><em></em></div>'),
+            (P('Replies','Rückmeldungen'),'<div class="m4"><p><b></b>'+t(P('Replied','Antwort'))+'<small>09:12</small></p><p><b></b>'+t(P('Replied','Antwort'))+'<small>09:40</small></p><p><b class="o"></b>'+t(P('Opened','Geöffnet'))+'<small>10:05</small></p><p><b></b>'+t(P('Replied','Antwort'))+'<small>11:31</small></p></div>'),
+            (P('First calls','Erstgespräche'),'<div class="m5"><div class="av"></div><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'),
+            (P('Shortlist','Vorauswahl'),'<div class="m6"><p><b></b><s style="--w:92%"></s></p><p><b></b><s style="--w:78%"></s></p><p><b></b><s style="--w:64%"></s></p></div>'),
+            (P('Interviews','Gespräche'),'<div class="m7"><i></i><i class="x"></i><i></i><i class="x"></i><i></i><i></i></div>'),
+            (P('Hire','Besetzung'),'<div class="m8"><b>✓</b><span>'+t(P('Offer accepted','Angebot angenommen'))+'</span></div>')]
+    cards=''.join(f'<div class="pc" data-s="{i}" style="--k:{i}"><small>0{i}</small><div class="pm">{m}</div><h3>{e(t(h))}</h3></div>' for i,(h,m) in enumerate(stages))
+    bub=f'<div class="pbub"><b>{tx("Reply tracker","Rückmeldungs-Tracker")}</b><span>{tx("3 of 4 candidates replied within 48 hours. Worth a call.","3 von 4 Kandidat:innen haben innerhalb von 48 Stunden geantwortet. Ein Anruf lohnt sich.")}</span></div>'
+    return f'<section class="pl sec2" id="pipeline"><div class="wrap"><h2 class="h2t c">{th("From first message to hire. <em>Everything visible.</em>","Von der ersten Nachricht bis zur Besetzung. <em>Alles sichtbar.</em>")}</h2></div><div class="plw"><div class="pls" data-pl>{bub}{cards}</div></div><p class="fnote" style="text-align:center">{tx("Illustrative screens of the steps in a search.","Illustrative Ansichten der Schritte einer Suche.")}</p></section>'
+
+def sold_proof():
+    ks=[('110+',P('candidates mapped','Kandidat:innen erfasst')),('78%+',P('positive replies','positive Rückmeldungen')),('2.5',P('weeks to hire','Wochen bis zur Besetzung'))]
+    st='<svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="sp" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-size="9.5" fill="currentColor"><textPath href="#sp" textLength="236" lengthAdjust="spacing">MUJOBS · COMPLETED SEARCH · HIRE ·</textPath></text><path d="M36 51l10 10 18-22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    cs=''.join(f'<div class="kp rv" style="--r:{r}deg;--i:{i}">{st}<b data-count="{e(v.rstrip("+%"))}" data-suffix="{e(v[len(v.rstrip("+%")):])}">{e(v)}</b><span>{e(t(l))}</span></div>' for i,((v,l),r) in enumerate(zip(ks,[-3,2,-2])))
+    return f'<section class="kpx sec2"><div class="wrap"><div class="kps">{cs}</div><p class="fnote" style="text-align:center">{tx("Selected figures from completed searches. Each project is different.","Ausgewählte Zahlen aus abgeschlossenen Suchen. Jedes Projekt ist anders.")}</p></div></section>'
+
+def sold_fit():
+    fit=[P('You hire for specialist roles in real estate, technology, marketing, sales or pharma.','Sie besetzen Spezialistenrollen in Immobilien, Technologie, Marketing, Vertrieb oder Pharma.'),P('Ads have not brought the right people.','Anzeigen haben nicht die richtigen Menschen gebracht.'),P('You want to see the evidence behind a shortlist.','Sie möchten die Begründung hinter einer Vorauswahl sehen.')]
+    nof=[P('You need many entry-level hires at once.','Sie brauchen viele Einstiegsrollen gleichzeitig.'),P('You want CV volume rather than a shortlist.','Sie möchten Lebenslauf-Volumen statt einer Vorauswahl.'),P('Nobody can describe what the role needs yet.','Noch kann niemand beschreiben, was die Position braucht.')]
+    steps=[(P('Brief','Briefing'),P('Agree what is essential for the role.','Das Wesentliche der Position klären.')),(P('Map and reach out','Markt und Ansprache'),P('Research the market and contact people personally.','Markt recherchieren und persönlich ansprechen.')),(P('Conversations','Gespräche'),P('Talk to those who reply and assess fit.','Mit den Antwortenden sprechen und Passung prüfen.')),(P('Shortlist','Vorauswahl'),P('Present candidates with clear reasoning.','Kandidat:innen mit klarer Begründung vorstellen.'))]
+    li=lambda xs,c:''.join(f'<li><i class="{c}"></i>{e(t(x))}</li>' for x in xs)
+    tl=''.join(f'<li class="tli" style="--i:{i}"><i>{i+1}</i><div><h3>{e(t(h))}</h3><p>{e(t(c))}</p></div></li>' for i,(h,c) in enumerate(steps))
+    faq=[(P('Which fields do you recruit in?','In welchen Fachbereichen rekrutieren Sie?'),P('Real estate, technology, marketing and creative, sales, finance, executive support, pharma and healthcare.','Immobilien, Technologie, Marketing und Kreativ, Vertrieb, Finanzen, Executive Support sowie Pharma und Healthcare.')),(P('Where do you search?','Wo suchen Sie?'),P('In Germany and Switzerland.','In Deutschland und der Schweiz.')),(P('How is this different from posting a job ad?','Was unterscheidet das von einer Stellenanzeige?'),P('We search for the right people directly instead of waiting for applications. You get a shortlist, not a pile of CVs.','Wir suchen direkt nach den richtigen Menschen, statt auf Bewerbungen zu warten. Sie erhalten eine Vorauswahl statt eines Stapels Lebensläufe.')),(P('What do I receive at the end?','Was erhalte ich am Ende?'),P('A shortlist with clear reasoning. Open questions stay visible.','Eine Vorauswahl mit klarer Begründung. Offene Fragen bleiben sichtbar.')),(P('How do we start?','Wie fangen wir an?'),P('Tell us about the role. We will tell you honestly whether we can reach the right people.','Beschreiben Sie uns die Position. Wir sagen Ihnen ehrlich, ob wir die richtigen Menschen erreichen.'))]
+    fq=''.join(f'<details><summary>{e(t(q))}<i></i></summary><p>{e(t(a))}</p></details>' for q,a in faq)
+    return f'<section class="ft sec2"><div class="wrap"><h2 class="h2t c">{th("Is this <em>right for you?</em>","Passt das <em>zu Ihnen?</em>")}</h2><div class="ftg"><div class="ftc yes rv"><h3>{tx("A good fit","Passt")}</h3><ul>{li(fit,"y")}</ul></div><div class="ftc no rv"><h3>{tx("Probably not a fit","Passt eher nicht")}</h3><ul>{li(nof,"n")}</ul></div></div></div></section><section class="tl sec2"><div class="wrap tlw"><div class="tlh"><span class="kick">{tx("How a search runs","Wie eine Suche abläuft")}</span><h2 class="h2t">{th("From brief to shortlist. <em>Step by step.</em>","Vom Briefing zur Vorauswahl. <em>Schritt für Schritt.</em>")}</h2></div><ol class="tlo" data-tl><span class="tlr"><span class="tlf"></span></span>{tl}</ol></div></section><section class="fq sec2"><div class="wrap fqw"><h2 class="h2t">{th("Questions, <em>answered.</em>","Fragen, <em>beantwortet.</em>")}</h2><div>{fq}</div></div></section>'
+
 def home():
     de=LANG=='de'
     title=t(P('Recruitment & Active Sourcing in Germany and Switzerland | MuJobs','Personalberatung & Active Sourcing in Deutschland und der Schweiz | MuJobs'))
@@ -116,6 +160,7 @@ def home():
         for r in t(m['roles']): roles.append(r.split(' / ')[0])
     spans=''.join('<span>'+e(r)+'</span>' for r in roles)
     b+='<div class="tick" aria-label="'+tx('Roles we recruit for','Positionen, die wir besetzen')+'"><div aria-hidden="true">'+spans+spans+'</div></div>'
+    b+=sold_problem()
     # picker
     b+='<section class="pick sec2" id="markets"><div class="wrap"><span class="kick">'+tx('Industries & specialisms','Branchen & Fachbereiche')+'</span><h2 class="h2t">'+th('What are you <em>hiring for?</em>','Was möchten Sie <em>besetzen?</em>')+'</h2><div class="tabs" role="tablist" aria-label="'+tx('Choose an industry','Branche wählen')+'">'
     for i,m in enumerate(MARKETS):
@@ -138,12 +183,14 @@ def home():
     b+=f'<div class="seg" role="group" aria-label="{tx("Compare approaches","Vorgehen vergleichen")}"><button type="button" data-m="inbound" aria-pressed="true">{tx("Inbound applications","Eingehende Bewerbungen")}</button><button type="button" data-m="direct" aria-pressed="false">{tx("MuJobs direct search","MuJobs-Direktsuche")}</button></div>'
     b+='<div class="fgrid"><div class="dots2" aria-hidden="true"></div><div><ul class="stages"></ul><p class="ftime" aria-live="polite"></p></div></div>'
     b+='<p class="fnote">'+tx('Figures from two separate projects with different roles and requirements. Results illustrate these searches; timing varies by assignment.','Zahlen aus zwei eigenständigen Projekten mit unterschiedlichen Positionen und Anforderungen. Die Ergebnisse beziehen sich auf diese Suchen; die Dauer variiert je Auftrag.')+'</p></div></section>'
+    b+=sold_vs()+sold_pipeline()
     # method
     st=[(P('Understand','Verstehen'),P('Define the role together.','Position gemeinsam definieren.'),P('Search brief','Suchprofil')),(P('Identify & engage','Identifizieren & ansprechen'),P('Map the market. Reach out personally.','Markt recherchieren. Persönlich ansprechen.'),P('Candidate pipeline','Kandidatenpipeline')),(P('Qualify','Qualifizieren'),P('Check experience, motivation, availability.','Erfahrung, Motivation, Verfügbarkeit prüfen.'),P('Shortlist','Vorauswahl')),(P('Decide','Entscheiden'),P('Coordinate interviews and feedback.','Interviews und Feedback koordinieren.'),P('Hiring decision','Besetzung'))]
     b+='<section class="mx sec2" id="method"><div class="wrap"><span class="kick">'+tx('The MuJobs method','Die MuJobs-Methode')+'</span><h2 class="h2t">'+th('Four steps. <em>You decide.</em>','Vier Schritte. <em>Sie entscheiden.</em>')+'</h2><ol>'
     for i,(h,c,g) in enumerate(st):
         b+=f'<li style="--i:{i}"><div class="n">{i+1}</div><h3>{e(t(h))}</h3><p>{e(t(c))}</p><span class="get">→ {e(t(g))}</span></li>'
     b+='</ol></div></section>'
+    b+=sold_proof()
     # work carousel
     b+='<section class="wx sec2" id="work" data-railwrap><div class="wrap wxh"><div><span class="kick">'+tx('Selected work','Ausgewählte Projekte')+'</span><h2 class="h2t">'+th('Searches that <em>ended in hires.</em>','Suchen, die <em>zur Besetzung führten.</em>')+'</h2></div><div class="arrows"><button type="button" data-d="prev" aria-label="'+tx('Previous','Zurück')+'"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="next" aria-label="'+tx('Next','Weiter')+'"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="rail" tabindex="0" aria-label="'+tx('Case studies','Projekte')+'">'
     for i,c in enumerate(cases):
@@ -161,10 +208,11 @@ def home():
     for en in ent:
         b+=f'<a class="ic spot" href="{url("insight-"+en["slug"]+".html")}"><div><small>{e(en["category"])}</small><h3>{e(en["data"]["title"])}</h3></div><span>{en["minutes"]} {tx("min read","Min. Lesezeit")} →</span></a>'
     b+='</div></div></section>'
+    b+=sold_fit()
     # final cta
     subj=t(P('Search request','Suchanfrage'));body=t(P('Hello MuJobs, I would like to discuss a hire.','Guten Tag, ich möchte eine Besetzung besprechen.'))
     b+=f'<section class="wrap fin" id="kontakt"><div class="finbox"><span class="kick" style="color:var(--mint2)">{tx("Let’s talk","Sprechen wir")}</span><h2 class="h2t">{th("Which role is <em>hardest to fill?</em>","Welche Position ist <em>am schwersten zu besetzen?</em>")}</h2><form class="rf" id="rolefill" data-subject="{e(subj)}" data-body="{e(body)}"><label class="sr-only" for="rf-in" style="position:absolute;left:-999px">{tx("Role","Position")}</label><input id="rf-in" placeholder="{tx("e.g. Head of Sales, Switzerland","z. B. Vertriebsleiter, Schweiz")}"><button class="button" type="submit">{tx("Send request","Anfrage senden")}</button></form><a class="mail" href="mailto:mujtaba@mujobs.de">mujtaba@mujobs.de</a></div></section></div>'
-    b+='<script src="/home2.js" defer></script>'
+    b+='<link rel="stylesheet" href="/sold.css"><script src="/sold.js" defer></script><script src="/home2.js" defer></script>'
     page('index.html',title,desc,b)
 
 def sec_img(cat):return '/preview-assets/'+IMG[cat]
