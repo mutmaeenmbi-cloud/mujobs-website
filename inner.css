@@ -155,4 +155,37 @@
 .sticky{right:12px;bottom:12px;padding:13px 18px;font-size:14px}
 .fbar output{margin-left:0;width:100%}
 }
-.mh,.hx{overflow-x:clip}@media (max-width:960px){.blob.a{right:0}.blob.b{left:0}}
+.mh{overflow-x:clip}@media (max-width:960px){.blob.a{right:0}.blob.b{left:0}}
+/* ---- polish layer ---- */
+.cc img,.chero>img,.arch img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.cc:hover img{transform:scale(1.08)}
+.chero:hover>img{transform:scale(1.03)}
+.kick{display:inline-flex;align-items:center;gap:12px}
+.kick:before{content:"";width:28px;height:2px;background:currentColor;opacity:.6;border-radius:2px}
+h1 em,.h2t em,.ph2 h1 em{background:linear-gradient(90deg,var(--accent),#4E9C82 60%,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite;padding-right:.06em}
+.fin .h2t em,.checks em,.pull em{background:linear-gradient(90deg,#9FC9B8,#E3EEE9,#9FC9B8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes shine{to{background-position:-200% 0}}
+.ph2,.hx,.mh{position:relative}
+.ph2:before,.mh:after{content:"";position:absolute;inset:-40px -10vw auto -10vw;height:420px;background:radial-gradient(40% 60% at 15% 20%,rgba(159,201,184,.35),transparent 70%),radial-gradient(35% 50% at 85% 10%,rgba(232,223,198,.7),transparent 70%);z-index:-1;pointer-events:none}
+.button,.text-link{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .3s}
+.button:hover{box-shadow:0 18px 36px -14px rgba(31,77,63,.55)}
+.finbox{background-image:radial-gradient(60% 80% at 80% 0%,rgba(159,201,184,.22),transparent 70%)}
+.finbox .button{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(159,201,184,.18)}}
+.glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(159,201,184,.28),transparent 65%);pointer-events:none;z-index:0;transition:opacity .4s;opacity:0;mix-blend-mode:multiply}
+.mq{background:var(--ink);color:var(--paper);overflow:hidden;padding:26px 0;border-block:1px solid #2F4339;margin-top:0}
+.mq div{display:flex;width:max-content;gap:48px;animation:mq 38s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{font-family:var(--serif);font-size:clamp(28px,4vw,52px);letter-spacing:-.02em;display:flex;align-items:center;gap:48px;white-space:nowrap}
+.mq span:after{content:"✦";font-size:.5em;color:var(--mint2)}
+.mq span:nth-child(even){font-style:italic;color:var(--mint2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{transition-delay:calc(var(--i,0)*70ms)}
+.tilt{will-change:transform}
+.chipsx span{cursor:default}
+.relart,.kt,.evg div{will-change:transform}
+@media (prefers-reduced-motion:reduce){h1 em,.h2t em{animation:none}.mq div{animation:none}.finbox .button{animation:none}}
+@media (max-width:960px){.glow{display:none}.mq{padding:18px 0}}
+[data-words] em,[data-words] em .wd{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--accent);animation-name:none}
+[data-words] em .wd{animation:wd .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--w)*60ms + 120ms)}
+@media (max-width:960px){.hx{overflow-x:clip}}

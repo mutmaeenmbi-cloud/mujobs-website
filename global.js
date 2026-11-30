@@ -149,3 +149,43 @@
     });
   });
 })();
+
+/* ---- polish layer ---- */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var de = document.documentElement.lang === 'de';
+  // stagger reveals inside grids
+  document.querySelectorAll('.cgrid,.kband,.evg,.ms,.stages,.bento,.roles').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i % 6); });
+  });
+  // marquee band before the final CTA
+  var fin = document.querySelector('.fin');
+  if (fin) {
+    var w = de ? ['Immobilien', 'Technologie', 'Marketing & Kreativ', 'Vertrieb', 'Finanzen', 'Pharma & Healthcare', 'Executive Support'] : ['Real estate', 'Technology', 'Marketing & creative', 'Sales', 'Finance', 'Pharma & healthcare', 'Executive support'];
+    var h = ''; for (var k = 0; k < 2; k++) w.forEach(function (x) { h += '<span>' + x + '</span>'; });
+    var m = document.createElement('div'); m.className = 'mq'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = '<div>' + h + '</div>';
+    fin.parentNode.insertBefore(m, fin);
+  }
+  if (!fine || reduce) return;
+  // cursor glow
+  var g = document.createElement('div'); g.className = 'glow'; document.body.appendChild(g);
+  addEventListener('pointermove', function (e) { g.style.opacity = 1; g.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; }, { passive: true });
+  document.addEventListener('mouseleave', function () { g.style.opacity = 0; });
+  // card tilt
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.cc,.kt,.evg>div,.relart');
+    if (!c) return;
+    var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transition = 'transform .12s ease-out';
+    c.style.transform = 'perspective(900px) rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 6) + 'deg) translateY(-4px)';
+  }, { passive: true });
+  document.addEventListener('pointerout', function (e) {
+    var c = e.target.closest && e.target.closest('.cc,.kt,.evg>div,.relart');
+    if (c && !c.contains(e.relatedTarget)) { c.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; c.style.transform = ''; }
+  });
+  // magnetic buttons
+  document.querySelectorAll('.button').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .28) + 'px)'; });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  });
+})();
