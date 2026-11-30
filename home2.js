@@ -3,15 +3,6 @@
   var lang = document.documentElement.lang === 'de' ? 'de-DE' : 'en-GB';
   var fmt = function (n) { return n.toLocaleString(lang); };
 
-  // scroll progress + sticky CTA
-  var bar = document.querySelector('.pbar'), sticky = document.querySelector('.sticky');
-  function onScroll() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
-    if (sticky) sticky.classList.toggle('show', scrollY > 700 && scrollY < h - 900);
-  }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
   // hero live counter cycles through the four search stages
   var rows = document.querySelectorAll('.live .row');
   if (rows.length) {
@@ -92,18 +83,4 @@
     if (es[0].isIntersecting) { mx.classList.add('in'); mx.querySelector('ol').style.setProperty('--p', 1); o.disconnect(); }
   }, { threshold: .35 }).observe(mx);
 
-  // carousel arrows
-  var rail = document.querySelector('.rail');
-  document.querySelectorAll('.arrows button').forEach(function (b) {
-    b.addEventListener('click', function () { rail.scrollBy({ left: (b.dataset.d === 'next' ? 1 : -1) * 400, behavior: reduce ? 'auto' : 'smooth' }); });
-  });
-
-  // request form -> prefilled email
-  var rf = document.getElementById('rolefill');
-  if (rf) rf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = rf.querySelector('input').value.trim();
-    location.href = 'mailto:mujtaba@mujobs.de?subject=' + encodeURIComponent((rf.dataset.subject || 'Search') + (v ? ': ' + v : '')) +
-      '&body=' + encodeURIComponent(rf.dataset.body + (v ? '\n\n' + v : ''));
-  });
 })();
