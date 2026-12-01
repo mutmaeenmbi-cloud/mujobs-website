@@ -1,6 +1,6 @@
 /* Homepage v3: pinned problem stack, vs comparison, pipeline mockups, proof stamps, fit, timeline, FAQ */
 .h2{background-image:radial-gradient(circle,#D9D4C4 1px,transparent 1.4px);background-size:22px 22px;background-position:0 0;background-repeat:repeat;background-clip:border-box}
-.h2 .sec2,.h2 .ps,.h2 .hx,.h2 .tick{background:transparent}
+.h2 .sec2,.h2 .ps,.h2 .hx{background:transparent}.h2 .fx{background:var(--ink)}
 .c{text-align:center;margin-inline:auto;max-width:900px}
 /* pinned stack */
 .ps{height:340vh;position:relative;margin-top:40px}
