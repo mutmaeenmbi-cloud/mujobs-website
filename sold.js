@@ -61,7 +61,7 @@
       var all = b.dataset.b === 'all';
       btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       bl.classList.add('go'); bl.classList.toggle('all', all);
-      count(all ? 100 : 30); l.textContent = all ? bl.dataset.all : bl.dataset.in;
+      count(all ? 70 : 70); n.parentNode.classList.toggle('plus', all); l.textContent = all ? bl.dataset.all : bl.dataset.in;
     });
   });
 })();

@@ -151,3 +151,6 @@ html:not(.js) .vsl li,html:not(.js) .vsr li{opacity:1;transform:none}
 .bleg i.p{background:#E2DDCD}
 html:not(.js) .bdots i.a{background:var(--accent)}
 @media (max-width:960px){.blg{grid-template-columns:1fr;gap:32px}.blk b{font-size:56px}.bld{padding:20px}}
+
+.blk.plus b:before{content:'+'}
+.blk b{display:inline-block}
