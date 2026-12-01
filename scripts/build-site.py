@@ -1,4 +1,5 @@
 """Build MuJobs' bilingual static website. Run python3 scripts/build-site.py."""
+import random
 from pathlib import Path
 from html import escape as esc
 from urllib.parse import quote
@@ -107,6 +108,20 @@ def sold_problem():
     cs=''.join(f'<article class="psc" data-i="{i}"><div class="psi"><span class="n">0{i+1}</span><svg viewBox="0 0 24 24" aria-hidden="true">{icons[k]}</svg><i></i></div><div><h3>{e(t(h))}</h3><p>{e(t(p))}</p></div></article>' for i,(h,p,k) in enumerate(cards))
     return f'<section class="ps" id="problem" data-ps><div class="psin"><div class="psl"><h2>{th("It is not the role that is the problem. <em>The search</em> is.","Nicht die Position ist das Problem. <em>Die Suche</em> ist es.")}</h2><a class="button" href="#method">{tx("Find the new way","Den neuen Weg finden")} <span aria-hidden="true">›</span></a></div><div class="psr">{cs}</div></div></section>'
 
+def sold_blind():
+    r=random.Random(7);idx=list(range(100));r.shuffle(idx);act=set(idx[:30])
+    order=list(range(100));r.shuffle(order)
+    dots=''.join(f'<i class="{"a" if i in act else "p"}" style="--d:{order[i]*14}ms"></i>' for i in range(100))
+    src='https://business.linkedin.com/content/dam/business/talent-solutions/global/en_us/c/pdfs/Ultimate-List-of-Hiring-Stats-v02.04.pdf'
+    return (f'<section class="bl sec2" id="blind"><div class="wrap blg"><div class="blt"><span class="kick">{tx("The blind spot","Der blinde Fleck")}</span>'
+      f'<h2 class="h2t">{th("A vacancy goes online. <em>The right people never see it.</em>","Eine Vakanz geht online. <em>Die Richtigen sehen sie nie.</em>")}</h2>'
+      f'<p>{tx("Applications arrive, but they come from people who are looking. The people you actually want are somewhere else, and they are not applying.","Bewerbungen kommen an, aber von Menschen, die gerade suchen. Die Menschen, die Sie wirklich wollen, sind woanders und bewerben sich nicht.")}</p>'
+      f'<div class="seg" role="group" aria-label="{tx("Choose approach","Vorgehen wählen")}"><button type="button" data-b="in" aria-pressed="true">{tx("Inbound only","Nur Bewerbungen")}</button><button type="button" data-b="all" aria-pressed="false">{tx("Plus direct search","Plus Direktansprache")}</button></div>'
+      f'<p class="blk" aria-live="polite"><b data-n>30</b><span data-l>{tx("of 100 professionals can see your ad and may apply.","von 100 Fachkräften sehen Ihre Anzeige und bewerben sich eventuell.")}</span></p>'
+      f'<p class="fnote">{tx("About 70% of professionals are not actively job hunting (LinkedIn Talent Trends, global survey, 2015). Illustration of that ratio, not a forecast for your role.","Rund 70 % der Fachkräfte suchen nicht aktiv nach einem Job (LinkedIn Talent Trends, globale Befragung, 2015). Darstellung dieses Verhältnisses, keine Prognose für Ihre Position.")} <a href="{src}" rel="noopener" target="_blank">{tx("Source","Quelle")}</a></p></div>'
+      f'<div class="bld" data-bl data-in="{tx("of 100 professionals can see your ad and may apply.","von 100 Fachkräften sehen Ihre Anzeige und bewerben sich eventuell.")}" data-all="{tx("of 100 professionals are within reach when we approach them directly. Not every one will reply.","von 100 Fachkräften sind erreichbar, wenn wir sie direkt ansprechen. Nicht jede:r wird antworten.")}"><div class="blb"><span>{tx("Your vacancy","Ihre Vakanz")}</span></div><div class="bdots" aria-hidden="true">{dots}</div>'
+      f'<div class="bleg"><span><i class="a"></i>{tx("Looking, they apply","Suchen, bewerben sich")}</span><span><i class="p"></i>{tx("Not looking, somewhere else","Suchen nicht, sind woanders")}</span></div></div></div></section>')
+
 def sold_vs():
     L=[P('Post an ad and wait','Anzeige schalten und warten'),P('1,071 applications for one hire','1.071 Bewerbungen für eine Besetzung'),P('Months of recruitment work','Monate an Recruiting-Aufwand'),P('Little insight into why it is slow','Wenig Einblick, warum es dauert')]
     R=[P('Direct search for the people you need','Direkte Suche nach den Menschen, die Sie brauchen'),P('30 profiles sourced, 20 positive replies','30 Profile recherchiert, 20 positive Rückmeldungen'),P('1.5 weeks to the hire','1,5 Wochen bis zur Besetzung'),P('You see who we approached and why','Sie sehen, wen wir angesprochen haben und warum')]
@@ -160,7 +175,7 @@ def home():
         for r in t(m['roles']): roles.append(r.split(' / ')[0])
     spans=''.join('<span>'+e(r)+'</span>' for r in roles)
     b+='<div class="tick" aria-label="'+tx('Roles we recruit for','Positionen, die wir besetzen')+'"><div aria-hidden="true">'+spans+spans+'</div></div>'
-    b+=sold_problem()
+    b+=sold_problem()+sold_blind()
     # picker
     b+='<section class="pick sec2" id="markets"><div class="wrap"><span class="kick">'+tx('Industries & specialisms','Branchen & Fachbereiche')+'</span><h2 class="h2t">'+th('What are you <em>hiring for?</em>','Was möchten Sie <em>besetzen?</em>')+'</h2><div class="tabs" role="tablist" aria-label="'+tx('Choose an industry','Branche wählen')+'">'
     for i,m in enumerate(MARKETS):

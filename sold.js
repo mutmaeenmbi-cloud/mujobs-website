@@ -46,3 +46,22 @@
     tlp(); addEventListener('scroll', tlp, { passive: true });
   }
 })();
+(function () {
+  var bl = document.querySelector('[data-bl]'); if (!bl) return;
+  var sec = document.getElementById('blind'), btns = sec.querySelectorAll('[data-b]'), n = sec.querySelector('[data-n]'), l = sec.querySelector('[data-l]');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(to) {
+    var from = parseInt(n.textContent, 10) || 0, t0 = null;
+    if (reduce) { n.textContent = to; return; }
+    requestAnimationFrame(function s(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / 900, 1); n.textContent = Math.round(from + (to - from) * p); if (p < 1) requestAnimationFrame(s); });
+  }
+  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); setTimeout(function () { bl.classList.add('go'); }, 500); } }, { threshold: .35 }).observe(bl);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var all = b.dataset.b === 'all';
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      bl.classList.add('go'); bl.classList.toggle('all', all);
+      count(all ? 100 : 30); l.textContent = all ? bl.dataset.all : bl.dataset.in;
+    });
+  });
+})();
