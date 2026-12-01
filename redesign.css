@@ -1,6 +1,6 @@
 /* MuJobs new look: warm paper, forest green, serif display, rounded components.
    Loaded after editorial.css (and insights-design.css), so it only overrides. */
-:root{--ink:#14201B;--muted:#4A5751;--paper:#F6F3EC;--soft:#EDE8DA;--line:#E4DFD2;--accent:#1F4D3F;--accent2:#2F6B58;--mint:#E3EEE9;--mint2:#9FC9B8;--dark2:#1E2D27;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--r:20px}
+:root{--ink:#14201B;--muted:#4A5751;--paper:#FFFFFF;--soft:#F4F6F5;--line:#E3E8E6;--accent:#1F4D3F;--accent2:#2F6B58;--mint:#E3EEE9;--mint2:#9FC9B8;--dark2:#1E2D27;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--r:20px}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink)}
 h1,h2,h3,.wordmark,.brand-dot,.metrics strong,.pipeline strong,.article-number,.related h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
 h1,h2{line-height:1.06}
@@ -12,7 +12,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline-color:var(--a
 .eyebrow,.section-heading .eyebrow{color:var(--accent);letter-spacing:.14em}
 .dark .eyebrow,.focused .eyebrow,.closing .eyebrow,.site-footer .eyebrow{color:var(--mint2)}
 /* header */
-.header{background:rgba(246,243,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.header{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .header.scrolled{border-color:var(--line)}
 .wordmark{font-size:30px;font-weight:400;letter-spacing:-.03em}
 .brand-dot{font-size:30px;color:var(--accent2);font-weight:400}
